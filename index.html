@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Мужская парикмахерская: стрижки, оформление бороды и запись на визит.">
+  <title>СТРИЖ — мужская парикмахерская</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#hero" aria-label="СТРИЖ — на главную">
+        <span class="brand__mark" aria-hidden="true">С</span>
+        <span class="brand__text"><strong>СТРИЖ</strong><small>МУЖСКАЯ ПАРИКМАХЕРСКАЯ</small></span>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="#services" class="nav__link">Услуги</a></li>
+          <li><a href="#offers" class="nav__link">Специальные предложения</a></li>
+          <li><a href="#about" class="nav__link">О нас</a></li>
+          <li><a href="#contacts" class="nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--small header__booking" href="#contacts">Записаться</a>
+      <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <img class="hero__image" src="img/barber-hero.jpg" alt="" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow"><span></span> Мужской стиль без лишнего</p>
+          <h1>Хорошая стрижка.<br><em>Правильное</em> настроение.</h1>
+          <p class="hero__copy">Место, где ценят детали: от ровного перехода длины до аккуратной формы бороды. Выберите услугу и удобное время для визита.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#services">Выбрать услугу <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#about">О парикмахерской <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero__note"><span class="hero__note-line"></span><span>СТРИЖКИ · БОРОДА · УХОД</span></div>
+        </div>
+        <div class="hero__index" aria-hidden="true">СТРИЖ <span>/ МУЖСКИЕ СТРИЖКИ</span></div>
+      </div>
+    </section>
+
+    <section class="intro-strip" aria-label="Информация о парикмахерской">
+      <div class="container intro-strip__inner">
+        <p>Свой стиль —<br><strong>своими правилами.</strong></p>
+        <p>Чёткая форма, внимание к деталям и спокойная атмосфера — от первого приветствия до финального штриха.</p>
+        <a class="text-link text-link--dark" href="#services">Смотреть цены <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span></span> Наши услуги</p>
+            <h2>Услуги и <em>цены</em></h2>
+          </div>
+          <p class="section-heading__copy">От классической стрижки до ухода за бородой. Выберите услугу, чтобы посмотреть подробности и записаться.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span class="visually-hidden">Поиск услуги</span>
+            <input type="search" id="serviceSearch" placeholder="Найти услугу...">
+            <span aria-hidden="true">⌕</span>
+          </label>
+          <label class="sort-label" for="serviceSort">Сортировка</label>
+          <select id="serviceSort" class="sort-select" aria-label="Сортировка услуг">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
+        </div>
+
+        <div class="filters" role="group" aria-label="Фильтр услуг">
+          <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">Все услуги</button>
+          <button class="filter-btn" type="button" data-category="hair" aria-pressed="false">Стрижки</button>
+          <button class="filter-btn" type="button" data-category="beard" aria-pressed="false">Борода</button>
+          <button class="filter-btn" type="button" data-category="combo" aria-pressed="false">Комплекс</button>
+        </div>
+
+        <div class="service-grid" id="serviceGrid">
+          <article class="service-card" data-category="hair" data-name="Мужская стрижка" data-price="1600" data-duration="45 минут" data-description="Подбор формы с учётом особенностей внешности, мытьё головы и укладка.">
+            <div class="service-card__top"><span class="service-card__number">01</span><span class="service-card__duration">45 МИН</span></div>
+            <h3>Мужская стрижка</h3>
+            <p>Классическая форма или современный силуэт — мастер поможет подобрать вариант.</p>
+            <div class="service-card__bottom"><strong>от 1 600 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: мужская стрижка">↗</button></div>
+          </article>
+
+          <article class="service-card service-card--featured" data-category="hair" data-name="Стрижка с плавным переходом" data-price="1800" data-duration="50 минут" data-description="Плавный переход длины, чёткая окантовка и укладка.">
+            <div class="service-card__top"><span class="service-card__number">02</span><span class="service-card__duration">50 МИН</span></div>
+            <h3>Стрижка с плавным переходом</h3>
+            <p>Чистый переход длины, точная окантовка и укладка с учётом вашего образа.</p>
+            <div class="service-card__bottom"><strong>от 1 800 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: стрижка с плавным переходом">↗</button></div>
+          </article>
+
+          <article class="service-card" data-category="beard" data-name="Моделирование бороды" data-price="1200" data-duration="35 минут" data-description="Создание формы бороды, работа с длиной и аккуратная окантовка.">
+            <div class="service-card__top"><span class="service-card__number">03</span><span class="service-card__duration">35 МИН</span></div>
+            <h3>Моделирование бороды</h3>
+            <p>Форма, длина и контур, подобранные под черты лица и ваш привычный стиль.</p>
+            <div class="service-card__bottom"><strong>от 1 200 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: моделирование бороды">↗</button></div>
+          </article>
+
+          <article class="service-card" data-category="beard" data-name="Королевское бритьё" data-price="1400" data-duration="40 минут" data-description="Классическое бритьё с горячим полотенцем и успокаивающим уходом за кожей.">
+            <div class="service-card__top"><span class="service-card__number">04</span><span class="service-card__duration">40 МИН</span></div>
+            <h3>Королевское бритьё</h3>
+            <p>Горячее полотенце, бритьё опасной бритвой и успокаивающий уход.</p>
+            <div class="service-card__bottom"><strong>от 1 400 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: королевское бритьё">↗</button></div>
+          </article>
+
+          <article class="service-card" data-category="combo" data-name="Стрижка и борода" data-price="2500" data-duration="75 минут" data-description="Сочетание мужской стрижки и моделирования бороды за один визит.">
+            <div class="service-card__top"><span class="service-card__number">05</span><span class="service-card__duration">75 МИН</span></div>
+            <h3>Стрижка + борода</h3>
+            <p>Цельный образ за один визит: стрижка, оформление бороды и укладка.</p>
+            <div class="service-card__bottom"><strong>от 2 500 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: стрижка и борода">↗</button></div>
+          </article>
+
+          <article class="service-card" data-category="hair" data-name="Детская стрижка" data-price="1300" data-duration="40 минут" data-description="Аккуратная стрижка для юных гостей с бережным подходом и удобным темпом.">
+            <div class="service-card__top"><span class="service-card__number">06</span><span class="service-card__duration">40 МИН</span></div>
+            <h3>Детская стрижка</h3>
+            <p>Спокойный темп и аккуратная форма для юных гостей парикмахерской.</p>
+            <div class="service-card__bottom"><strong>от 1 300 ₽</strong><button class="service-more" type="button" aria-label="Подробнее: детская стрижка">↗</button></div>
+          </article>
+        </div>
+
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          <p>Услуги по такому запросу не найдены.</p>
+          <button class="btn btn--dark btn--small" id="resetFiltersBtn" type="button">Сбросить фильтры</button>
+        </div>
+        <p class="price-note">Цены и продолжительность приведены для примера — уточните их перед публикацией.</p>
+      </div>
+    </section>
+
+    <section class="offer-section" id="offers">
+      <div class="container offer-section__inner">
+        <div class="offer-copy">
+          <p class="eyebrow"><span></span> Специальные предложения</p>
+          <h2>Больше, чем<br><em>просто стрижка.</em></h2>
+          <p>Добавьте к визиту немного больше заботы. Выберите подходящий вариант и обсудите детали с мастером.</p>
+          <a class="text-link" href="#contacts">Записаться на визит <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="offer-list" aria-label="Специальные предложения">
+          <article class="offer-row">
+            <span class="offer-row__index">01</span>
+            <div><h3>Комплексный уход</h3><p>Мужская стрижка + моделирование бороды</p></div>
+            <strong>от 2 500 ₽</strong>
+            <a href="#contacts" aria-label="Записаться на комплексный уход">↗</a>
+          </article>
+          <article class="offer-row">
+            <span class="offer-row__index">02</span>
+            <div><h3>Визит вдвоём</h3><p>Запишитесь вместе с другом на удобное время</p></div>
+            <strong>по записи</strong>
+            <a href="#contacts" aria-label="Записаться вдвоём">↗</a>
+          </article>
+          <article class="offer-row">
+            <span class="offer-row__index">03</span>
+            <div><h3>Подарочный сертификат</h3><p>Подарок, который точно пригодится</p></div>
+            <strong>любая сумма</strong>
+            <a href="#contacts" aria-label="Узнать о подарочном сертификате">↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo">
+            <img src="img/barber-cut.jpg" alt="Парикмахер оформляет мужскую стрижку" loading="lazy">
+            <span class="about-photo__caption">СТРИЖ / ВРЕМЯ ДЛЯ СЕБЯ</span>
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow eyebrow--dark"><span></span> Атмосфера мастерской</p>
+            <h2>Детали решают<br><em>всё.</em></h2>
+            <p>Мужская парикмахерская — это не только кресло и машинка. Это внимание к пожеланиям и результат, который легко поддерживать каждый день.</p>
+            <div class="values-list">
+              <div><span>01</span><p><strong>Сначала слушаем</strong><br>Уточняем привычки, пожелания и желаемую форму.</p></div>
+              <div><span>02</span><p><strong>Работаем точно</strong><br>Следим за чистотой линий и аккуратностью каждого этапа.</p></div>
+              <div><span>03</span><p><strong>Объясняем уход</strong><br>Подскажем, как укладывать и поддерживать результат.</p></div>
+            </div>
+            <a class="btn btn--dark" href="#contacts">Поговорить с мастером <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="experience-grid">
+          <div class="experience-card experience-card--large">
+            <img src="img/barber-tools.jpg" alt="Инструменты парикмахера" loading="lazy">
+            <div><span>01 / Точность</span><h3>Мастерство<br>в деталях</h3></div>
+          </div>
+          <div class="experience-card experience-card--text">
+            <span class="experience-card__mark" aria-hidden="true">“</span>
+            <p>Хорошая форма — та, с которой комфортно жить каждый день.</p>
+            <span>НАШ ПОДХОД</span>
+          </div>
+          <div class="experience-card experience-card--dark">
+            <span>02 / Комфорт</span>
+            <h3>Ваше время.<br>Ваш ритуал.</h3>
+            <a class="text-link" href="#contacts">Выбрать время <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="contacts">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow"><span></span> Будем рады видеть</p>
+          <h2>Пора<br><em>обновиться.</em></h2>
+          <p>Оставьте контакты и пожелания. Форма проверит данные перед записью.</p>
+          <div class="contact-details">
+            <div><span>АДРЕС</span><p>Укажите адрес парикмахерской перед публикацией</p></div>
+            <div><span>ТЕЛЕФОН</span><p>Добавьте номер для записи перед публикацией</p></div>
+            <div><span>ЧАСЫ РАБОТЫ</span><p>Уточните актуальное расписание парикмахерской</p></div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="booking-form__heading"><span>ЗАПИСЬ / 01</span><h3>Запланировать визит</h3></div>
+          <div class="form-field">
+            <label for="clientName">Как к вам обращаться? *</label>
+            <input id="clientName" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required>
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientPhone">Номер телефона *</label>
+            <input id="clientPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            <span class="form-error" id="phoneError"></span>
+          </div>
+          <div class="form-field form-field--split">
+            <div>
+              <label for="bookingService">Услуга</label>
+              <select id="bookingService" name="service">
+                <option value="">Выберите услугу</option>
+                <option>Мужская стрижка</option>
+                <option>Стрижка с плавным переходом</option>
+                <option>Моделирование бороды</option>
+                <option>Королевское бритьё</option>
+                <option>Стрижка + борода</option>
+                <option>Детская стрижка</option>
+              </select>
+            </div>
+            <div>
+              <label for="bookingDate">Желаемая дата</label>
+              <input id="bookingDate" name="date" type="date">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="clientComment">Пожелания</label>
+            <textarea id="clientComment" name="comment" rows="3" placeholder="Удобное время или пожелания к стрижке"></textarea>
+          </div>
+          <button class="btn btn--full" type="submit">Проверить заявку <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Демонстрационный макет: отправка заявок на сервер не настроена.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__main">
+      <a class="brand brand--footer" href="#hero" aria-label="СТРИЖ — наверх">
+        <span class="brand__mark" aria-hidden="true">С</span>
+        <span class="brand__text"><strong>СТРИЖ</strong><small>МУЖСКАЯ ПАРИКМАХЕРСКАЯ</small></span>
+      </a>
+      <p>Хорошая стрижка — это<br>только начало.</p>
+      <a class="text-link" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 МУЖСКАЯ ПАРИКМАХЕРСКАЯ «СТРИЖ»</span>
+      <span>Стрижки и уход</span>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="serviceModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Закрыть окно">×</button>
+      <p class="eyebrow eyebrow--dark"><span></span> Услуга</p>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="modal-meta"><span id="modalDuration"></span><strong id="modalPrice"></strong></div>
+      <a class="btn btn--dark" id="modalBookBtn" href="#contacts">Записаться на услугу <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+</body>
+</html>
